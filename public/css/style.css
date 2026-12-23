@@ -629,7 +629,7 @@
 @media (max-width: 576px) {
   .float-contact {
     right: 15px;
-    bottom: 20px;
+    bottom: 100px;
   }
 
   .float-btn {
