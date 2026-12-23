@@ -1,29 +1,7 @@
 import { Link } from 'react-router-dom'
+import { services } from '../../data/services.js'
 
-const services = [
-  {
-    image: '/img/service-1.jpg',
-    title: 'Local Transportation',
-    text: 'Pickup and delivery of goods within the city and nearby areas.',
-  },
-  {
-    image: '/img/service-2.jpg',
-    title: 'Interstate Logistics',
-    text: 'Transportation of consignments between states across India.',
-  },
-  {
-    image: '/img/service-3.jpg',
-    title: 'Warehouse Services',
-    text: 'Storage, order picking and distribution to keep your stock organised.',
-  },
-  {
-    image: '/img/service-4.jpg',
-    title: 'International Freight',
-    text: 'Air and sea freight with customs documentation support.',
-  },
-]
-
-export default function Services({ linkTo = '/service' }) {
+export default function Services() {
   return (
     <div className="container-xxl py-5">
       <div className="container py-5">
@@ -32,15 +10,16 @@ export default function Services({ linkTo = '/service' }) {
           <h1 className="mb-5">Explore Our Services</h1>
         </div>
         <div className="row g-4">
-          {services.map(({ image, title, text }) => (
-            <div className="col-md-6 col-lg-3" key={title}>
+          {services.map(({ slug, image, title, text }) => (
+            <div className="col-md-6 col-lg-3" key={slug}>
               <div className="service-item p-4 h-100">
                 <div className="overflow-hidden mb-4">
-                  <img className="img-fluid w-100" src={image} alt={title} />
+                  <img className="img-fluid w-100" src={image} alt={title}
+                    style={{ height: 160, objectFit: 'cover' }} />
                 </div>
                 <h4 className="mb-3">{title}</h4>
                 <p>{text}</p>
-                <Link className="btn-slide mt-2" to={linkTo}>
+                <Link className="btn-slide mt-2" to={`/service/${slug}`}>
                   <i className="fa fa-arrow-right"></i>
                   <span>Read More</span>
                 </Link>

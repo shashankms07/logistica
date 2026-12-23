@@ -12,6 +12,7 @@ import useReveal from './hooks/useReveal.js'
 import Home from './pages/Home.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import ServicePage from './pages/ServicePage.jsx'
+import ServiceDetail from './pages/ServiceDetail.jsx'
 import FeaturePage from './pages/FeaturePage.jsx'
 import BranchesPage from './pages/BranchesPage.jsx'
 import TeamPage from './pages/TeamPage.jsx'
@@ -19,6 +20,8 @@ import ContactPage from './pages/ContactPage.jsx'
 import BlogsPage from './pages/BlogsPage.jsx'
 import BlogDetail from './pages/BlogDetail.jsx'
 import GalleryPage from './pages/GalleryPage.jsx'
+import ClientsPage from './pages/ClientsPage.jsx'
+
 
 import './app.css'
 
@@ -32,14 +35,19 @@ const pages = [
   ['/contact', ContactPage, 'Contact Us - Renport Logistics'],
   ['/blogs', BlogsPage, 'Blogs - Renport Logistics'],
   ['/gallery', GalleryPage, 'Gallery - Renport Logistics'],
+  ['/clients', ClientsPage, 'Our Clients - Renport Logistics'],
 ]
 
 export default function App() {
   const { pathname } = useLocation()
 
   useEffect(() => {
+    const page = pages.find(([path]) => path === pathname)
+
     document.title =
-      pages.find(([path]) => path === pathname)?.[2] ?? pages[0][2]
+      page?.[2] ??
+      'Renport Logistics - Logistics & Transportation'
+
   }, [pathname])
 
   useEffect(() => {
@@ -61,11 +69,19 @@ export default function App() {
           />
         ))}
 
+        {/* Individual Service Pages */}
+        <Route
+          path="/service/:slug"
+          element={<ServiceDetail />}
+        />
+
+        {/* Blog Detail */}
         <Route
           path="/blogs/:id"
           element={<BlogDetail />}
         />
 
+        {/* Not Found */}
         <Route
           path="*"
           element={<Navigate to="/" replace />}
@@ -74,10 +90,8 @@ export default function App() {
 
       <Footer />
 
-      {/* Floating WhatsApp and Call Buttons */}
       <FloatingContact />
 
-      {/* Back to Top Button */}
       <BackToTop />
     </>
   )
