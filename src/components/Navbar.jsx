@@ -32,13 +32,9 @@ export default function Navbar() {
       className="navbar navbar-expand-lg bg-white navbar-light shadow border-top border-5 border-primary sticky-top p-0"
       style={{ top: stuck ? 0 : -100 }}
     >
-      <Link to="/" className="navbar-brand bg-white d-flex align-items-center px-4 px-lg-5">
-        <img
-          src="/img/Logos/Logo.png"
-          alt="Renport LogisticsTransport"
-          style={{ height: 140, width: 'auto', maxWidth: 220, objectFit: 'contain' }}
-        />
-      </Link>
+      <Link to="/" className="navbar-brand bg-white d-flex align-items-center px-3 px-lg-5 me-0">
+  <img src="/img/Logos/Logo.png" alt="Renport Logistics" className="site-logo" />
+</Link>
       <button type="button" className="navbar-toggler me-4" aria-label="Toggle menu"
         aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="navbar-toggler-icon"></span>
