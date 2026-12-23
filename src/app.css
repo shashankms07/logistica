@@ -1,0 +1,92 @@
+.clients-marquee {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            padding: 10px 0;
+        }
+
+        .clients-marquee::before,
+        .clients-marquee::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 80px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .clients-marquee::before {
+            left: 0;
+            background: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0));
+        }
+
+        .clients-marquee::after {
+            right: 0;
+            background: linear-gradient(to left, #ffffff, rgba(255, 255, 255, 0));
+        }
+
+        .clients-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: clientsScroll 40s linear infinite;
+        }
+
+        .clients-marquee:hover .clients-track {
+            animation-play-state: paused;
+        }
+
+        .clients-track .client-logo {
+            flex: 0 0 auto;
+            width: 200px;
+            height: 120px;
+            margin: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .clients-track .client-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: grayscale(0%);
+            transition: transform .3s ease;
+        }
+
+        .clients-track .client-logo:hover img {
+            transform: scale(1.08);
+        }
+
+        @keyframes clientsScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .clients-track .client-logo {
+                width: 140px;
+                height: 90px;
+                margin: 0 12px;
+            }
+        }
+
+/* scroll animations */
+.wow:not(.animated) { visibility: hidden; }
+
+/* adjustments for the React carousels (style.css still targets the Owl class names) */
+.header-carousel .swiper-slide img { display: block; }
+.testimonial-carousel .owl-dot { padding: 0; }
+
+/* inner pages had extra space above the footer */
+.page-header ~ .footer { margin-top: 6rem; }
