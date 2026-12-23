@@ -1368,3 +1368,99 @@
         font-size: 16px;
     }
 }
+/*** About page ***/
+.ab-section { padding: 80px 0; overflow: hidden; }
+.ab-soft { background: #f7f7fa; }
+.ab-dark { background: #060315; color: rgba(255, 255, 255, .7); }
+.ab-dark .ab-title, .ab-dark h4 { color: #fff; }
+.page-header:has(+ .ab-section) { margin-bottom: 0 !important; }
+
+.ab-eyebrow {
+  display: inline-block; margin-bottom: 12px; color: var(--primary);
+  font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+}
+.ab-title { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 20px; }
+
+.ab-collage { position: relative; padding: 0 48px 56px 0; }
+.ab-img-main { width: 100%; height: 400px; object-fit: cover; border-radius: 20px; }
+.ab-img-small {
+  position: absolute; right: 0; bottom: 0; width: 55%; height: 200px; object-fit: cover;
+  border: 8px solid #fff; border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+}
+.ab-facts { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 28px; padding-top: 24px; border-top: 1px solid #e8e8ee; }
+.ab-facts strong { display: block; font-size: 30px; color: var(--primary); }
+.ab-facts span { font-size: 14px; }
+
+.ab-goal {
+  position: relative; height: 100%; padding: 32px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .12); border-radius: 20px;
+  background: rgba(255, 255, 255, .04); transition: .3s;
+}
+.ab-goal:hover { background: var(--primary); border-color: var(--primary); color: #fff; transform: translateY(-6px); }
+.ab-goal i { font-size: 30px; color: var(--primary); margin-bottom: 20px; }
+.ab-goal:hover i { color: #fff; }
+.ab-goal p { margin: 0; }
+.ab-goal-no { position: absolute; top: 12px; right: 20px; font-size: 56px; font-weight: 700; opacity: .12; }
+
+.ab-person {
+  position: relative; height: 340px; overflow: hidden; border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #e9e9ef, #cfcfda);
+}
+.ab-person > img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: .5s; }
+.ab-person:hover > img { transform: scale(1.07); }
+.ab-person > i { font-size: 80px; color: #fff; margin-bottom: 80px; }
+.ab-person-info {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 16px;
+  background: #fff; border-radius: 14px; border-left: 4px solid var(--primary);
+}
+.ab-person-info span { font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--primary); }
+.ab-person-info h5 { margin: 2px 0 4px; }
+.ab-person-info p { margin: 0; font-size: 13px; }
+
+.ab-timeline { list-style: none; margin: 0; padding: 0; }
+.ab-timeline li { position: relative; padding: 0 0 28px 32px; border-left: 2px solid #e8e8ee; }
+.ab-timeline li:last-child { padding-bottom: 0; border-color: transparent; }
+.ab-timeline li::before {
+  content: ""; position: absolute; left: -9px; top: 4px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 5px rgba(255, 62, 65, .15);
+}
+.ab-timeline strong { font-size: 22px; color: var(--primary); }
+.ab-timeline h5 { margin: 4px 0; }
+.ab-timeline p { margin: 0; }
+
+.ab-award {
+  display: flex; align-items: center; gap: 18px; margin-bottom: 16px; padding: 20px;
+  background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, .07); transition: .3s;
+}
+.ab-award:hover { transform: translateX(8px); }
+.ab-award > i {
+  flex: 0 0 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+  border-radius: 14px; background: var(--primary); color: #fff; font-size: 20px;
+}
+.ab-award h5 { margin-bottom: 2px; }
+.ab-award p { margin: 0; }
+
+@media (max-width: 767px) {
+  .ab-section { padding: 56px 0; }
+  .ab-collage { padding-right: 24px; }
+  .ab-img-main { height: 280px; }
+  .ab-img-small { height: 140px; border-width: 5px; }
+}
+
+/*** Slide-in animation ***/
+.slide { opacity: 0; }
+.slide.show { animation-name: slide-in; animation-duration: .8s; animation-timing-function: ease; animation-fill-mode: both; }
+
+.from-left { --x: -60px; --y: 0px; }
+.from-right { --x: 60px; --y: 0px; }
+.from-bottom { --x: 0px; --y: 50px; }
+
+@keyframes slide-in {
+  from { opacity: 0; translate: var(--x) var(--y); }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.show { opacity: 1; animation: none; }
+}
