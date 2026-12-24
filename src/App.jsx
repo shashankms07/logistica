@@ -22,6 +22,7 @@ import ClientsPage from './pages/ClientsPage.jsx'
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import Terms from './pages/Terms.jsx'
 import Disclaimer from './pages/Disclaimer.jsx'
+import PageLoader from './components/PageLoader.jsx'
 
 import './app.css'
 
@@ -57,6 +58,7 @@ export default function App() {
 
   return (
     <>
+    <PageLoader />
       <Navbar />
 
       <Routes>

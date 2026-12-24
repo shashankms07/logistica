@@ -2295,3 +2295,22 @@
     }
 
 }
+/*** Page loader ***/
+.loader {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #fff;
+}
+.loader img { max-height: 90px; max-width: 220px; margin-bottom: 24px; }
+.loader-road { position: relative; width: min(320px, 80vw); height: 76px; overflow: hidden; }
+.loader-road::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: repeating-linear-gradient(90deg, #060315 0 20px, transparent 20px 32px);
+  animation: road .3s linear infinite;
+}
+.loader-truck { position: absolute; bottom: 3px; width: 130px; height: 70px; animation: drive .6s linear infinite; }
+.loader-wheel { transform-box: fill-box; transform-origin: center; animation: wheel .5s linear infinite; }
+
+@keyframes drive { from { left: -130px; } to { left: 100%; } }
+@keyframes wheel { to { transform: rotate(360deg); } }
+@keyframes road { to { background-position: -32px 0; } }
