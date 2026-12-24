@@ -160,7 +160,7 @@
         opacity: 1;
     }
 }
-
+.navbar-light a.btn.rounded-pill { height: auto; }
 
 /*** Header ***/
 
