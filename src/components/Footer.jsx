@@ -4,6 +4,8 @@ const services = ['Local Transportation', 'Interstate Logistics',
   'Warehouse Services', 'International Freight']
 const links = [['/about', 'About Us'], ['/contact', 'Contact Us'], ['/service', 'Our Services'],
   ['/feature', 'Features'], ['/team', 'Our Team'], ['/blogs', 'Blogs']]
+const legalLinks = [['/privacy-policy', 'Privacy Policy'], ['/terms', 'Terms & Conditions'],
+  ['/disclaimer', 'Disclaimer']]
 const social = ['twitter', 'facebook-f', 'youtube', 'linkedin-in']
 
 export default function Footer() {
@@ -55,6 +57,11 @@ export default function Footer() {
           <div className="row">
             <div className="col-md-6 text-center text-md-start mb-3 mb-md-0">
               &copy; <Link className="border-bottom" to="/">Renport Logistics</Link>, All Right Reserved.
+            </div>
+            <div className="col-md-6 text-center text-md-end">
+              {legalLinks.map(([to, label]) => (
+                <Link key={to} className="text-light ms-3" to={to}>{label}</Link>
+              ))}
             </div>
           </div>
         </div>

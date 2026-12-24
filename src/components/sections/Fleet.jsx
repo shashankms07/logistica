@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom'
 
 export default function Fleet() {
   return (
-    <div className="container-xxl py-5">
-        <div className="container py-5">
+    <div className="container-xxl">
+        <div className="container ">
             <div className="text-center wow fadeInUp" data-wow-delay="0.1s">
                 <h6 className="text-secondary text-uppercase">Vehicle Details</h6>
                 <h1 className="mb-5">Our Fleet Capacity</h1>

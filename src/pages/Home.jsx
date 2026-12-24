@@ -9,6 +9,7 @@ import Services from '../components/sections/Services.jsx'
 import BlogSection from '../components/sections/BlogSection.jsx'
 import Testimonials from '../components/sections/Testimonials.jsx'
 import useSlideIn from '../hooks/useSlideIn.js'
+import Faq from '../components/sections/Faq.jsx'
 
 const animations = [
   ['.slide-left', 'from-left'],
@@ -16,7 +17,6 @@ const animations = [
   ['.slide-up', 'from-bottom'],
 ]
 
-// slides a whole section in from the given side
 function Slide({ from, children }) {
   return (
     <div className="overflow-hidden">
@@ -32,13 +32,14 @@ export default function Home() {
     <>
       <HeroCarousel />
       <Slide from="left"><About /></Slide>
-      <Slide from="right"><Facts /></Slide>
+      <Facts />
       <Slide from="up"><Services /></Slide>
-      <Slide from="left"><Features /></Slide>
+      {/* <Slide from="left"><Features /></Slide> */}
       <Slide from="up"><Fleet /></Slide>
       <Slide from="right"><Clients /></Slide>
       <Slide from="up"><Testimonials /></Slide>
       <Slide from="up"><BlogSection /></Slide>
+      <Faq />
       <Slide from="up"><Quote /></Slide>
     </>
   )

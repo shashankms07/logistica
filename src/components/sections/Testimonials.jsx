@@ -14,9 +14,9 @@ export default function Testimonials() {
   const [active, setActive] = useState(0)
 
   return (
-    <div className="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
-      <div className="container py-5">
-        <div className="text-center">
+    <div className="container-xxl  wow fadeInUp" data-wow-delay="0.1s">
+      <div className="container">
+        <div className="text-center pt-5">
           <h6 className="text-secondary text-uppercase">Our Clients</h6>
           <h1 className="mb-0">Trusted By Industry Leaders!</h1>
         </div>
