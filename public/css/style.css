@@ -2314,3 +2314,8 @@
 @keyframes drive { from { left: -130px; } to { left: 100%; } }
 @keyframes wheel { to { transform: rotate(360deg); } }
 @keyframes road { to { background-position: -32px 0; } }
+
+
+/*** Hero dots ***/
+.header-carousel .swiper-pagination-bullet { width: 12px; height: 12px; margin: 0 6px !important; background: #fff; opacity: .6; transition: .3s; }
+.header-carousel .swiper-pagination-bullet-active { width: 34px; border-radius: 6px; background: var(--primary); opacity: 1; }

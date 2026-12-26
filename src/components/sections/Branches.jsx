@@ -36,7 +36,7 @@ export default function Branches() {
   }
 
   return (
-    <div ref={ref} className="container-fluid overflow-hidden py-5 px-lg-0">
+    <div ref={ref} className="container-fluid overflow-hidden px-lg-0">
         <div className="container py-5 px-lg-0">
             <div className="text-center wow fadeInUp" data-wow-delay="0.1s">
                 <h6 className="text-secondary text-uppercase">Our Branches</h6>

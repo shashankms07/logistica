@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
+import { Autoplay, Pagination } from 'swiper/modules'
 import 'swiper/css'
+import 'swiper/css/pagination'
 
 const slides = [
   {
@@ -33,7 +35,14 @@ export default function HeroCarousel() {
   return (
     <div className="container-fluid p-0">
       <div className="header-carousel position-relative mb-5">
-        <Swiper loop speed={1500} onSwiper={setSwiper}>
+        <Swiper
+          modules={[Autoplay, Pagination]}
+          autoplay={{ delay: 4000, disableOnInteraction: false }}
+          pagination={{ clickable: true }}
+          loop
+          speed={1500}
+          onSwiper={setSwiper}
+        >
           {slides.map(({ image, tag, title, text, button }) => (
             <SwiperSlide className="owl-carousel-item" key={image}>
               <img className="img-fluid" src={image} alt={tag} />

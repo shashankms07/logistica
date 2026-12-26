@@ -26,7 +26,7 @@ export default function ClientsPage() {
         <>
             <PageHeader title="Our Clients" crumb={null} />
 
-            <section className="container-xxl py-5">
+            <section className="container-xxl pt-4">
                 <div className="container py-4">
 
                     <div className="text-center mb-5">

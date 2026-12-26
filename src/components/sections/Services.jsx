@@ -3,8 +3,8 @@ import { services } from '../../data/services.js'
 
 export default function Services() {
   return (
-    <div className="container-xxl py-5">
-      <div className="container py-5">
+    <div className="container-xxl">
+      <div className="container pt-5">
         <div className="text-center">
           <h6 className="text-secondary text-uppercase">Our Services</h6>
           <h1 className="mb-5">Explore Our Services</h1>
