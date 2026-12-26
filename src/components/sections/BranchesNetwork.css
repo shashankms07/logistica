@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+
+/* uses your --primary, --secondary, --light and --dark colors */
+.net {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 48px 7vw;
+  color: var(--light, #F8F2F0);
+  /* put your truck photo at public/img/trucks.jpg */
+  background:
+    linear-gradient(90deg, rgba(6, 3, 21, 0.95), rgba(6, 3, 21, 0.8)),
+    url('/img/trucks.jpg') center / cover,
+    var(--dark, #060315);
+}
+
+.net .net-kicker { color: var(--secondary, #51CFED); text-transform: uppercase; }
+.net .net-title { color: var(--light, #F8F2F0); font-size: clamp(30px, 3.4vw, 54px); margin-bottom: 20px; }
+.net-title span,
+.net-stats b { color: var(--primary, #FF3E41); }
+.net-text p { font-size: 18px; line-height: 1.7; opacity: 0.85; }
+
+.net-stats { display: flex; gap: 48px; margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(248, 242, 240, 0.15); }
+.net-stats b { display: block; font-size: 44px; }
+
+.net-regions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.net-regions button {
+  padding: 8px 18px;
+  color: var(--light, #F8F2F0);
+  background: transparent;
+  border: 1px solid rgba(248, 242, 240, 0.3);
+  border-radius: 30px;
+}
+.net-regions button.on { background: var(--primary, #FF3E41); border-color: var(--primary, #FF3E41); }
+.net-info { min-height: 48px; margin-top: 14px; font-weight: 600; color: var(--secondary, #51CFED); }
+
+.net-map { position: relative; }
+.net-map svg { display: block; width: 100%; max-height: 90vh; overflow: visible; }
+.net-map text { fill: var(--light, #F8F2F0); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.net-map text.net-small { font-size: 12px; }
+
+.net-dots { fill: none; stroke: var(--secondary, #51CFED); stroke-width: 5; stroke-linecap: round; opacity: 0.45; }
+.net-line { fill: none; stroke: var(--primary, #FF3E41); stroke-width: 2.5; opacity: 0.75; }
+.net-route.on .net-line { stroke-width: 5; opacity: 1; }
+.net-flow { fill: none; stroke: var(--light, #F8F2F0); stroke-width: 2.5; stroke-dasharray: 4 18; animation: net-flow 1s linear infinite; }
+.net-truck { fill: var(--light, #F8F2F0); filter: drop-shadow(0 0 6px var(--primary, #FF3E41)); }
+
+.net-office-dot { fill: var(--primary, #FF3E41); stroke: var(--light, #F8F2F0); stroke-width: 3; }
+.net-office-tag { fill: var(--primary, #FF3E41); }
+.net-pulse { fill: none; stroke: var(--primary, #FF3E41); stroke-width: 2; animation: net-pulse 2s ease-out infinite; }
+
+.net-region { cursor: pointer; }
+.net-region circle { fill: var(--dark, #060315); stroke: var(--primary, #FF3E41); stroke-width: 4; }
+.net-region rect { fill: var(--dark, #060315); stroke: rgba(248, 242, 240, 0.25); }
+.net-region.on circle { fill: var(--light, #F8F2F0); }
+.net-region.on rect { fill: var(--primary, #FF3E41); stroke: var(--primary, #FF3E41); }
+
+.net-script { position: absolute; right: 0; bottom: 30px; font: 700 36px/1 'Caveat', cursive; transform: rotate(-8deg); }
+.net-script span { color: var(--primary, #FF3E41); border-bottom: 3px solid var(--primary, #FF3E41); }
+.net-map .net-credit { margin: 4px 0 0; font-size: 11px; text-align: right; opacity: 0.6; }
+
+@keyframes net-flow { to { stroke-dashoffset: -22; } }
+@keyframes net-pulse {
+  from { transform: scale(0.3); opacity: 1; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+@media (max-width: 991px) {
+  .net { grid-template-columns: 1fr; padding: 40px 20px; }
+  .net-script { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .net-flow, .net-pulse { animation: none; }
+  .net-truck { display: none; }
+}
